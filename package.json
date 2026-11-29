@@ -1,0 +1,1 @@
+{"name":"hood-dokku-doctor","version":"0.1.0","description":"Read-only Dokku diagnostics with offline fixtures and JSON reports","type":"module","bin":{"hood-dokku-doctor":"src/cli.js"},"scripts":{"test":"node --test","demo":"node src/cli.js --fixture examples/healthy.json"},"engines":{"node":">=22"},"license":"MIT","author":"Michel Brotherhood"}
