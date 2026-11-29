@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "schemaVersion": 1,
+      "app": "demo-web",
+      "reports": {
+        "domains:report": {
+          "ok": true,
+          "stdout": "Domains app enabled: true\nDomains app vhosts: SHARED.example.com."
+        },
+        "ports:report": {
+          "ok": true,
+          "stdout": "Port map detected: http:80:5000\nPort map: http:80:5000 https:443:5000"
+        },
+        "proxy:report": {
+          "ok": true,
+          "stdout": "Proxy enabled: true\nProxy computed type: nginx"
+        },
+        "ps:report": {
+          "ok": true,
+          "stdout": "Deployed: true\nRunning: true"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "app": "demo-api",
+      "reports": {
+        "domains:report": {
+          "ok": true,
+          "stdout": "Domains app enabled: true\nDomains app vhosts: shared.example.com"
+        },
+        "ports:report": {
+          "ok": true,
+          "stdout": "Port map detected: http:80:5000\nPort map: http:80:5000 https:443:5000"
+        },
+        "proxy:report": {
+          "ok": true,
+          "stdout": "Proxy enabled: true\nProxy computed type: nginx"
+        },
+        "ps:report": {
+          "ok": true,
+          "stdout": "Deployed: true\nRunning: true"
+        }
+      }
+    }
+  ]
+}
