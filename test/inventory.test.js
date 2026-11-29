@@ -28,3 +28,12 @@ test('CLI inventory outputs JSON and nonzero exit for duplicates',()=>{
 test('CLI rejects mixing inventory with a live command',()=>{
  const r=spawnSync(process.execPath,['src/cli.js','--app','a','--inventory','examples/duplicate-domains.json'],{cwd:new URL('..',import.meta.url)});assert.equal(r.status,2);
 });
+
+test('URL components cannot create false domain ownership',()=>{
+ for(const raw of ['demo.example/path','demo.example?x','demo.example#x','demo.example\\path','%64emo.example']){
+  assert.throws(()=>normalizeDomain(raw),raw);
+  const result=inventory([app('a',raw),app('b','demo.example')]);
+  assert.equal(result.duplicates.length,0,raw);
+  assert.equal(result.summary.unknown,1,raw);
+ }
+});

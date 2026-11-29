@@ -2,6 +2,8 @@ import {domainToASCII} from 'node:url';
 import {diagnose,parseReport,validateApp} from './doctor.js';
 
 export function normalizeDomain(value) {
+  // domainToASCII parses URL host syntax and can silently discard URL components.
+  if (typeof value!=='string' || /[\\/:%?#@\s]/u.test(value)) throw new Error('Invalid domain in inventory.');
   const text=value.toLowerCase().replace(/\.$/,'');
   const wildcard=text.startsWith('*.');
   const host=domainToASCII(wildcard ? text.slice(2) : text);
