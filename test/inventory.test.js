@@ -37,3 +37,12 @@ test('URL components cannot create false domain ownership',()=>{
   assert.equal(result.summary.unknown,1,raw);
  }
 });
+
+test('missing vhosts field remains unknown in inventory',()=>{
+ const s=app('a','');
+ s.reports['domains:report'].stdout='Domains app enabled: true';
+ const r=inventory([s]);
+ assert.equal(r.summary.unknown,1);
+ assert.equal(r.apps[0].findings.find(f=>f.id==='domains.configured').status,'unknown');
+ assert.equal(inventory([app('a','')]).summary.warn,1);
+});
