@@ -45,7 +45,8 @@ export function diagnose(snapshot) {
     const enabled = domains['domains app enabled'];
     add('domains.enabled',enabled === 'true' ? 'pass' : enabled === 'false' ? 'warn' : 'unknown',
       enabled === 'true' ? 'App domains enabled.' : enabled === 'false' ? 'App domains disabled; this may be intentional for workers.' : 'Domain status not recognized.');
-    if (enabled === 'true') add('domains.configured',domains['domains app vhosts'] ? 'pass':'warn',domains['domains app vhosts'] ? 'App has domain names.' : 'No app domain names reported.');
+    if (enabled === 'true' && !Object.hasOwn(domains, 'domains app vhosts')) add('domains.configured','unknown','App domain field missing from report.');
+    else if (enabled === 'true') add('domains.configured',domains['domains app vhosts'] ? 'pass':'warn',domains['domains app vhosts'] ? 'App has domain names.' : 'No app domain names reported.');
   }
   const proxy = get('proxy:report');
   if (proxy) {
